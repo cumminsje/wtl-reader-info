@@ -1,0 +1,17 @@
+# Line endings (plan step 33): text is LF in the repo and on checkout,
+# Windows scripts stay CRLF, so files don't show as changed between computers.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.psm1 text eol=crlf
+*.psd1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sh text eol=lf
+*.png binary
+*.jpg binary
+*.zip binary
+
+# staging/ is a byte-for-byte record of each machine's original files.
+# Keep git from converting their line endings so the sha256 hashes in each
+# MANIFEST.json stay valid.
+staging/** -text
